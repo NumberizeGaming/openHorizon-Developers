@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides - openHorizon Developers</title>
+<style>
+  :root { --bg:#111214; --card:#1a1c1f; --line:#2e3136; --text:#e8e9eb; --muted:#9a9ea6; --accent:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; padding-top:14px; padding-bottom:14px; }
+  nav .brand { font-weight:700; margin-right:auto; text-decoration:none; }
+  nav a { text-decoration:none; }
+  .orb { display:inline-block; width:14px; height:14px; border-radius:50%; background:linear-gradient(#fff, #777); margin-right:9px; vertical-align:-1px; }
+  header { text-align:center; padding:72px 0 56px; background:linear-gradient(#111214, #2a2d33); border-bottom:1px solid #777; }
+  header h1 { font-size:clamp(32px, 6vw, 56px); margin:0 0 10px; line-height:1.15; }
+  header p { color:var(--muted); max-width:600px; margin:0 auto 26px; }
+  .btn { display:inline-block; padding:11px 22px; border:1px solid #777; border-radius:8px; text-decoration:none; margin:5px; }
+  .btn.main { background:#fff; color:#111; border-color:#fff; font-weight:600; }
+  h2 { margin:56px 0 6px; font-size:28px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .boards { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .board { display:flex; gap:16px; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--card); border-top:1px solid var(--line); text-decoration:none; }
+  .board:first-child { border-top:0; }
+  .board:hover { background:#22252a; }
+  .board b { display:block; }
+  .board span { color:var(--muted); font-size:14px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; }
+  .card p { margin:0; color:var(--muted); }
+  img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  pre { background:#000; border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; }
+  footer { margin-top:64px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:14px; }
+  input, select, textarea, button { font:inherit; color:inherit; background:#111214; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  button { cursor:pointer; }
+  button.btn.main { color:#111; background:#fff; }
+  textarea { display:block; width:100%; margin:12px 0; }
+  label { margin-right:14px; }
+  .trap { position:absolute; left:-9999px; }
+  .post { border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-top:12px; overflow-wrap:anywhere; }
+  .post p { margin:4px 0 8px; white-space:pre-wrap; }
+  .post .btn { padding:3px 12px; margin:0; }
+  .answer { margin-left:28px; }
+  small { color:var(--muted); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-top:10px; padding:0 18px; }
+  summary { cursor:pointer; padding:14px 0; font-weight:600; }
+  details[open] { padding-bottom:6px; }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="./"><i class="orb"></i>openHorizon Developers</a>
+  <a href="./#forum">Forum</a><a href="guides.html">Guides</a><a href="./#start">Get started</a><a href="./#projects">Projects</a><a href="./#rules">Rules</a>
+  <a href="https://github.com/NumberizeGaming/openHorizon">GitHub</a>
+</div></nav>
+<main class="wrap">
+  <h1 style="margin-bottom:0">Guides</h1>
+  <p class="sub">Click a question. Stuck? Ask on the <a href="./#forum">forum</a>.</p>
+  <h2>Running it</h2>
+  <details id="qemu"><summary>How do I try openHorizon without touching my PC?</summary>
+<p><a href="https://github.com/NumberizeGaming/openHorizon/releases/latest">Download</a> an ISO and run it in <a href="https://www.qemu.org">QEMU</a>:</p><pre><code>qemu-system-i386 -cdrom openHorizon-GUI.iso -m 128</code></pre><p>For the command line edition, use <code>openHorizon-CLI.iso</code>; 32 MB of memory is enough.</p>
+  </details>
+  <details id="vm"><summary>How do I run it in VirtualBox or VMware?</summary>
+<p>Make a new 32-bit "Other" virtual machine with at least 16 MB of memory (64 MB or more for the desktop), attach the ISO as its CD and start it. Leave EFI switched off.</p>
+  </details>
+  <details id="realpc"><summary>Can I run it on a real PC?</summary>
+<p>It needs an x86 PC that can boot in <b>legacy BIOS (CSM)</b> mode. UEFI-only PCs won't boot it. Burning the ISO to a CD is the straightforward way. USB booting depends on your tool and PC: copying the ISO to a <a href="https://www.ventoy.net">Ventoy</a> stick may work, but we haven't confirmed it.</p>
+  </details>
+  <details id="arm"><summary>How do I run openHorizon on ARM devices?</summary>
+<p>openHorizon is built for x86 PCs, so it doesn't boot directly on ARM. You have these choices:</p><ul><li><b>Emulate a PC.</b> On Linux, including a Raspberry Pi, install QEMU (<code>sudo apt install qemu-system-x86</code> on Debian-based systems) and run <code>qemu-system-i386 -cdrom openHorizon-GUI.iso -m 128</code>. We haven't tested this on ARM.</li><li><b>Watches and microcontrollers.</b> openHorizon RTOS is a separate, tiny version for ARM Cortex-M chips. It has run in an emulator but not on a real watch, and it isn't published yet.</li><li><b>Raspberry Pi Zero 2 W.</b> <a href="https://github.com/NumberizeGaming/HorizonOS-Pocket">HorizonOS Pocket</a> runs directly on it. It's a HorizonOS edition rather than openHorizon.</li></ul>
+  </details>
+  <details id="applesilicon"><summary>How do I use openHorizon on Apple silicon?</summary>
+<p><b>This isn't tested.</b> I can't afford an Apple silicon Mac; blame Apple for the high prices. In theory it works by emulating a PC:</p><ul><li><b>QEMU:</b> with <a href="https://brew.sh">Homebrew</a>, run <code>brew install qemu</code>, then <code>qemu-system-i386 -cdrom openHorizon-GUI.iso -m 128</code>.</li><li><b><a href="https://mac.getutm.app">UTM</a>:</b> choose <b>Emulate</b> (not Virtualize), pick an i386 standard PC, attach the ISO and turn UEFI boot off. If the keyboard or mouse does nothing, try turning UTM's USB input off.</li></ul><p>If you try it, tell us how it went on the <a href="./#forum">forum</a>.</p>
+  </details>
+  <h2>Using it</h2>
+  <details id="install"><summary>How do I install it to a disk?</summary>
+<p>Use the <b>CLI edition</b>: boot it, type <code>install</code> and follow the steps. Installing changes the disk you choose, so practise on an empty virtual disk first and back up anything you care about.</p>
+  </details>
+  <details id="files"><summary>Why did my files disappear?</summary>
+<p>Drive <code>R:</code> is a RAM disk and empties on restart. Save to <code>C:</code> or another real drive (FAT12, FAT16 or FAT32) to keep files.</p>
+  </details>
+  <details id="commands"><summary>What commands are there?</summary>
+<p>Type <code>help</code>. The full list is in the <a href="https://github.com/NumberizeGaming/openHorizon#the-commands">README</a>.</p>
+  </details>
+  <details id="internet"><summary>Can it get on the internet?</summary>
+<p>No. Networking and the web browser are part of <a href="https://github.com/NumberizeGaming/HorizonOS">HorizonOS</a>, not openHorizon.</p>
+  </details>
+  <h2>Building on it</h2>
+  <details id="build"><summary>How do I build it from source?</summary>
+<p>Install <a href="https://nasm.us">NASM</a> and <a href="https://ziglang.org">Zig</a>, then run this in PowerShell:</p><pre><code>git clone https://github.com/NumberizeGaming/openHorizon
+cd openHorizon
+.\build.ps1</code></pre>
+  </details>
+  <details id="command"><summary>How do I add my own command?</summary>
+<p>In <code>shell/shell.c</code>, write the function:</p><pre><code>static void cmd_hello(const char *args) {
+    con_printf("Hello, %s!\n", args[0] ? args : "world");
+}</code></pre><p>Then add it to the <code>cmds[]</code> table so <code>help</code> lists it:</p><pre><code>{"hello", cmd_hello, "Say hello: hello &lt;name&gt;"},</code></pre>
+  </details>
+  <details id="distro"><summary>How do I make it my own system?</summary>
+<p>Change <code>OS_NAME</code> and <code>OS_VERSION</code> in <code>kernel/kernel.h</code>, and <code>msg_title</code> in <code>boot/boot.asm</code> for the startup screen.</p>
+  </details>
+  <details id="apps"><summary>Can I write apps without changing the kernel?</summary>
+<p>Yes, in Serenity. <a href="https://github.com/NumberizeGaming/SerenityStudio">Serenity Studio</a> for Windows lets you write and try them; they run on the openHorizon desktop.</p>
+  </details>
+  <details id="licence"><summary>Can I use it in my own project, or sell it?</summary>
+<p>Yes. openHorizon is MIT licensed. Keep the copyright notice and licence text.</p>
+  </details>
+</main>
+<footer><div class="wrap">openHorizon is MIT licensed. <a href="https://github.com/NumberizeGaming/openHorizon">Source on GitHub</a>.</div></footer>
+<script>
+  // open the question named in the address, e.g. guides.html#arm
+  const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true;
+</script>
+</body>
+</html>
