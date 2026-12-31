@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moderation - openHorizon Developers</title>
+<style>
+  body { background:#111214; color:#e8e9eb; font:16px/1.5 system-ui, sans-serif; max-width:760px; margin:0 auto; padding:24px 20px; }
+  input, button { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid #555; background:#1a1c1f; color:inherit; }
+  .post { border:1px solid #2e3136; border-radius:10px; padding:12px 16px; margin:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .new { border-color:#e5c07b; }
+  .post button { margin-right:8px; }
+</style>
+</head>
+<body>
+<h1>Moderation</h1>
+<form id="f"><input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required> <button>Show posts</button></form>
+<p id="status"></p>
+<div id="posts"></div>
+<script src="config.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  async function call(path, method) {
+    const r = await fetch(window.OHDEV_API + path, { method, headers: { Authorization: "Bearer " + $("key").value } });
+    const out = await r.json();
+    if (!r.ok) throw new Error(out.error);
+    return out;
+  }
+  function button(label, run) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = async () => { try { await run(); await load(); } catch (e) { $("status").textContent = e.message; } };
+    return b;
+  }
+  async function load() {
+    const posts = await call("/admin/posts", "GET");
+    $("status").textContent = posts.filter(p => !p.approved).length + " waiting, " + posts.length + " shown below.";
+    $("posts").textContent = "";
+    for (const p of posts) {
+      const d = document.createElement("div"), t = document.createElement("div");
+      d.className = p.approved ? "post" : "post new";
+      t.textContent = "#" + p.id + " " + p.board + (p.parent ? " (reply to #" + p.parent + ")" : "") + " - " + p.name + "\n" + p.body;
+      d.append(t);
+      if (!p.approved) d.append(button("Approve", () => call("/admin/posts/" + p.id, "POST")));
+      d.append(button("Delete", async () => { if (confirm("Delete post #" + p.id + " and its replies?")) await call("/admin/posts/" + p.id, "DELETE"); }));
+      $("posts").append(d);
+    }
+  }
+  $("f").onsubmit = async e => { e.preventDefault(); try { await load(); } catch (err) { $("status").textContent = err.message; } };
+</script>
+</body>
+</html>

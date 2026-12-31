@@ -36,6 +36,17 @@
   img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
   pre { background:#000; border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; }
   footer { margin-top:64px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:14px; }
+  input, select, textarea, button { font:inherit; color:inherit; background:#111214; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  button { cursor:pointer; }
+  button.btn.main { color:#111; background:#fff; }
+  textarea { display:block; width:100%; margin:12px 0; }
+  label { margin-right:14px; }
+  .trap { position:absolute; left:-9999px; }
+  .post { border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-top:12px; overflow-wrap:anywhere; }
+  .post p { margin:4px 0 8px; white-space:pre-wrap; }
+  .post .btn { padding:3px 12px; margin:0; }
+  .answer { margin-left:28px; }
+  small { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -53,8 +64,22 @@
 </div></header>
 
 <main class="wrap">
-  <p style="margin:28px 0 0;border:1px solid #777;border-radius:10px;padding:14px 18px;background:var(--card)"><strong>Account creation isn't implemented yet.</strong>
+  <p style="margin:28px 0 0;border:1px solid #777;border-radius:10px;padding:14px 18px;background:var(--card)" id="account-note"><strong>Account creation isn't implemented yet.</strong>
     Anonymous commenting is planned but isn't working yet either. For now, posting happens on GitHub, which needs a GitHub account. Anyone can read without one.</p>
+  <section id="anon" hidden>
+    <h2>Anonymous board</h2>
+    <p class="sub">No account needed. Don't post anything personal. Posts appear after a moderator approves them.</p>
+    <form id="post-form" class="card">
+      <p id="replying" hidden><span id="replying-to"></span><button type="button" id="cancel-reply">Cancel reply</button></p>
+      <label>Board <select name="board"><option value="help">Help and questions</option><option value="showcase">Show and tell</option><option value="ideas">Ideas</option><option value="general">General</option></select></label>
+      <label>Nickname <input name="nick" maxlength="30" placeholder="Anonymous"></label>
+      <textarea name="body" required minlength="2" maxlength="2000" rows="4" aria-label="Your post" placeholder="Your post"></textarea>
+      <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn main">Post</button> <span id="post-status" role="status"></span>
+    </form>
+    <div id="posts"></div>
+  </section>
+
   <h2 id="forum">Forum</h2>
   <p class="sub">Posts live in GitHub Discussions, so you sign in with your GitHub account.</p>
   <div class="boards">
@@ -98,5 +123,7 @@ cd openHorizon
 </main>
 
 <footer><div class="wrap">openHorizon is MIT licensed. <a href="https://github.com/NumberizeGaming/openHorizon">Source on GitHub</a>.</div></footer>
+<script src="config.js"></script>
+<script src="comments.js"></script>
 </body>
 </html>
