@@ -1,6 +1,6 @@
 // openHorizon Developers: anonymous posts, held until the moderator approves them.
 // Cloudflare Worker. Needs a D1 binding called DB and a secret called ADMIN_KEY (16+ characters).
-const SITE = "https://numberizegaming.github.io";
+const SITE = "*", SITES = ["https://numberizegaming.github.io", "https://openhorizon.pages.dev"];
 const BOARDS = ["help", "showcase", "ideas", "general"];
 const HOUR = 3600000;
 
@@ -28,7 +28,7 @@ export default {
     }
 
     if (path === "/posts" && req.method === "POST") {
-      if (req.headers.get("Origin") !== SITE) return reply({ error: "Post from the openHorizon Developers site." }, 403);
+      if (!SITES.includes(req.headers.get("Origin"))) return reply({ error: "Post from the openHorizon Developers site." }, 403);
       const text = await req.text();
       if (text.length > 8000) return reply({ error: "That is too long." }, 413);
       let p; try { p = JSON.parse(text); } catch { return reply({ error: "Bad request." }, 400); }
